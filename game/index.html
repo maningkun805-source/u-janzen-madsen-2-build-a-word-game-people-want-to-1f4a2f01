@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blend Bash — a portmanteau word game</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">🫠 BLEND BASH</div>
+  <div class="hud">
+    <span id="progress">Blend 1 / 9</span>
+    <span id="streak">streak x0</span>
+    <span class="score-box">SCORE <strong id="score">0</strong></span>
+  </div>
+</header>
+<div class="timer"><div id="timer-fill"></div><span id="timer-text"></span></div>
+
+<main class="card">
+  <!-- HOW TO PLAY / TITLE -->
+  <section id="screen-title">
+    <h1>Blend Bash</h1>
+    <p class="tagline">Two words walk into a blender. <strong>You name what comes out.</strong></p>
+    <div class="example">
+      <span class="root">BREAKFAST</span><span class="plus">+</span><span class="root">LUNCH</span>
+      <span class="arrow">→</span><span class="answer">BRUNCH</span>
+    </div>
+    <p class="definition">“a late-morning meal, between breakfast and lunch”</p>
+    <h2>How to play</h2>
+    <ol class="rules">
+      <li><strong>Read the two root words</strong> and the definition.</li>
+      <li><strong>Type the blend</strong> — the one word made by fusing them — and press <kbd>Enter</kbd> or Submit.</li>
+      <li><strong>Exact blend:</strong> 100 pts + up to 30 speed bonus + 10 per streak. <strong>Near miss</strong> (close letters): partial points. Wrong: the answer is revealed.</li>
+      <li><strong>Hint</strong> shows the first letters (free, but caps an exact answer at 70). <strong>Skip</strong> reveals the answer for 0 pts.</li>
+      <li><strong>9 blends, 3 rounds</strong> of rising difficulty, <strong>40 seconds</strong> per blend. Beat your best score!</li>
+    </ol>
+    <p class="twist">✨ The twist: you don’t guess a word — you <strong>invent the blend</strong> that fits the meaning. Every answer shows how it was built, letter by letter.</p>
+    <button id="start-btn" class="btn primary big">▶ Start blending</button>
+    <p class="controls">Controls: type + <kbd>Enter</kbd> to submit · mouse: Submit / Hint / Skip buttons</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" hidden>
+    <p id="round-name" class="round-name">Round 1 · Warm-up</p>
+    <div class="roots"><span id="roots">BREAKFAST + LUNCH</span></div>
+    <p id="definition" class="definition">“a late-morning meal”</p>
+    <div class="guess-row">
+      <input id="guess" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+        placeholder="type the blend…" maxlength="16" aria-label="Your blend guess">
+      <button id="submit-btn" class="btn primary">Submit ⏎</button>
+    </div>
+    <div class="play-buttons">
+      <button id="hint-btn" class="btn">💡 Hint</button>
+      <button id="skip-btn" class="btn">Skip →</button>
+    </div>
+    <p id="hint" class="hint"></p>
+    <div id="feedback" class="feedback" hidden></div>
+  </section>
+
+  <!-- ROUND SUMMARY -->
+  <section id="screen-round" hidden>
+    <h1 id="round-done-title">Round 1 · Warm-up — done!</h1>
+    <p id="round-done-score" class="big-line">Round score: 0 pts</p>
+    <p id="round-done-line">Keep going — the next round blends longer words.</p>
+    <button id="continue-btn" class="btn primary big">Next round →</button>
+  </section>
+
+  <!-- FINAL RESULTS -->
+  <section id="screen-over" hidden>
+    <h1 id="final-title">🏆 Blend Master!</h1>
+    <p id="final-score" class="final-score">0 pts</p>
+    <p id="final-line" class="big-line"></p>
+    <h2>Your blends</h2>
+    <ul id="final-list" class="history"></ul>
+    <button id="again-btn" class="btn primary big">↻ Play again</button>
+  </section>
+</main>
+
+<p class="foot">Blend Bash — an original portmanteau game · 9 blends · no network, no install · keyboard + mouse</p>
+<p id="status" role="status" aria-live="polite" class="sr-only"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
